@@ -76,6 +76,20 @@ public class JobApplicationService {
     }
 
     /**
+     * Delete a job application (only if owned by current user).
+     */
+    @Transactional
+    public void deleteJobApplication(Long id) {
+        Long userId = getCurrentUserDetails().getId();
+        JobApplication jobApp = jobApplicationRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Job application not found with id: " + id));
+        if (!jobApp.getUser().getId().equals(userId)) {
+            throw new UnauthorizedAccessException("You can only delete your own job applications");
+        }
+        jobApplicationRepository.delete(jobApp);
+    }
+
+    /**
      * Get all job applications (admin only) with pagination.
      */
     @Transactional(readOnly = true)

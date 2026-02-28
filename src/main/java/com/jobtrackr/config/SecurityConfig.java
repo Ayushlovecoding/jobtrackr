@@ -36,7 +36,13 @@ public class SecurityConfig {
             "/api/auth/**",
             "/v3/api-docs/**",
             "/swagger-ui/**",
-            "/swagger-ui.html"
+            "/swagger-ui.html",
+            "/",
+            "/index.html",
+            "/dashboard.html",
+            "/*.css",
+            "/*.js",
+            "/favicon.ico"
     };
 
     @Bean
